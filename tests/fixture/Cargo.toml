@@ -36,7 +36,7 @@ cel = { version = "0.16", default-features = false, features = ["chrono"] }
 # `aip::connect::PreparedRequest`, which takes protovalidate-buffa's `Validate`.
 # A consumer generates it with protoc-gen-protovalidate-buffa; the fixture
 # writes the few impls its requests need by hand, in src/lib.rs.
-protovalidate-buffa = "0.8.0"
+protovalidate-buffa = "0.9.0"
 
 [dev-dependencies]
 # The error `aip::connect::validate` refuses a request with.

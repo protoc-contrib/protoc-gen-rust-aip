@@ -24,7 +24,7 @@ dependencies = [
  "cel",
  "connectrpc",
  "protoc-gen-rust-aip",
- "protovalidate-buffa",
+ "protovalidate-buffa 0.9.0",
  "uuid",
 ]
 
@@ -39,7 +39,7 @@ dependencies = [
  "buffa-types",
  "connectrpc",
  "futures-util",
- "protovalidate-buffa",
+ "protovalidate-buffa 0.8.0",
  "tracing",
  "uuid",
 ]
@@ -945,6 +945,28 @@ name = "protovalidate-buffa"
 version = "0.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4a8236a6ca1e515c580b51dcccaebb00e980ae8ac9f49aaa432cfdbd1d01e432"
+dependencies = [
+ "base64 0.23.1",
+ "buffa",
+ "buffa-descriptor",
+ "connectrpc",
+ "fluent-uri",
+ "http",
+ "ipnet",
+ "percent-encoding",
+ "protovalidate-buffa-macros",
+ "protovalidate-buffa-protos",
+ "regex",
+ "time",
+ "ulid",
+ "uuid",
+]
+
+[[package]]
+name = "protovalidate-buffa"
+version = "0.9.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "11d742d9e77d32100d93a878a90bcb7ebf2cb6732faadedba8e95e3bb4eee1d3"
 dependencies = [
  "base64 0.23.1",
  "buffa",
