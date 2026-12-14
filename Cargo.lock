@@ -24,14 +24,14 @@ dependencies = [
  "cel",
  "connectrpc",
  "protoc-gen-rust-aip",
- "protovalidate-buffa 0.9.0",
+ "protovalidate-buffa",
  "uuid",
 ]
 
 [[package]]
 name = "aip-rs"
 version = "0.12.1"
-source = "git+https://github.com/protoc-contrib/aip-rs?rev=092c38b4d833f46af664ef9b7b809f6d7e83a833#092c38b4d833f46af664ef9b7b809f6d7e83a833"
+source = "git+https://github.com/protoc-contrib/aip-rs?rev=958e2ce01e2922778b6ba7159bf6d77ef98ff941#958e2ce01e2922778b6ba7159bf6d77ef98ff941"
 dependencies = [
  "base64 0.23.1",
  "buffa",
@@ -39,7 +39,7 @@ dependencies = [
  "buffa-types",
  "connectrpc",
  "futures-util",
- "protovalidate-buffa 0.8.0",
+ "protovalidate-buffa",
  "tracing",
  "uuid",
 ]
@@ -938,28 +938,6 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 3.0.10",
-]
-
-[[package]]
-name = "protovalidate-buffa"
-version = "0.8.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4a8236a6ca1e515c580b51dcccaebb00e980ae8ac9f49aaa432cfdbd1d01e432"
-dependencies = [
- "base64 0.23.1",
- "buffa",
- "buffa-descriptor",
- "connectrpc",
- "fluent-uri",
- "http",
- "ipnet",
- "percent-encoding",
- "protovalidate-buffa-macros",
- "protovalidate-buffa-protos",
- "regex",
- "time",
- "ulid",
- "uuid",
 ]
 
 [[package]]
