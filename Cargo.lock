@@ -22,7 +22,7 @@ dependencies = [
  "buffa-codegen",
  "buffa-types",
  "cel",
- "connectrpc",
+ "connectrpc 0.10.0",
  "protoc-gen-rust-aip",
  "protovalidate-buffa",
  "uuid",
@@ -37,7 +37,7 @@ dependencies = [
  "buffa",
  "buffa-protos",
  "buffa-types",
- "connectrpc",
+ "connectrpc 0.9.1",
  "futures-util",
  "protovalidate-buffa",
  "tracing",
@@ -342,6 +342,33 @@ name = "connectrpc"
 version = "0.9.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "457cfa540c62e1b0b05db676cc9a9129162ad94d3a3eec6f2d19706c53acae7d"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "buffa",
+ "bytes",
+ "futures",
+ "http",
+ "http-body",
+ "http-body-util",
+ "percent-encoding",
+ "pin-project",
+ "serde",
+ "serde_json",
+ "sync_wrapper",
+ "thiserror",
+ "tokio",
+ "tokio-util",
+ "tower",
+ "tracing",
+ "wasm-bindgen-futures",
+]
+
+[[package]]
+name = "connectrpc"
+version = "0.10.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "179d899e8b2aa52194add45e0b7e66d6e47dfd46f56233c37b1b5770876cbf1e"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -942,14 +969,14 @@ dependencies = [
 
 [[package]]
 name = "protovalidate-buffa"
-version = "0.9.0"
+version = "0.9.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "11d742d9e77d32100d93a878a90bcb7ebf2cb6732faadedba8e95e3bb4eee1d3"
+checksum = "6ec5d480fab86a00d8fe5938cf1fadc0e9fb85ad7cd235fba713238e363fd542"
 dependencies = [
  "base64 0.23.1",
  "buffa",
  "buffa-descriptor",
- "connectrpc",
+ "connectrpc 0.9.1",
  "fluent-uri",
  "http",
  "ipnet",
