@@ -17,12 +17,12 @@ version = "0.14.0"
 dependencies = [
  "aip-rs",
  "anyhow",
- "buffa",
+ "buffa 0.10.0",
  "buffa-build",
  "buffa-codegen",
- "buffa-types",
+ "buffa-types 0.10.0",
  "cel",
- "connectrpc",
+ "connectrpc 0.10.0",
  "protoc-gen-rust-aip",
  "protovalidate-buffa",
  "uuid",
@@ -34,10 +34,10 @@ version = "0.12.1"
 source = "git+https://github.com/protoc-contrib/aip-rs?rev=958e2ce01e2922778b6ba7159bf6d77ef98ff941#958e2ce01e2922778b6ba7159bf6d77ef98ff941"
 dependencies = [
  "base64 0.23.1",
- "buffa",
+ "buffa 0.9.2",
  "buffa-protos",
- "buffa-types",
- "connectrpc",
+ "buffa-types 0.9.2",
+ "connectrpc 0.9.1",
  "futures-util",
  "protovalidate-buffa",
  "tracing",
@@ -83,7 +83,7 @@ checksum = "82f6aeea286b8eb4dd3431a1be1b59d290ace00f5bfd8e2a159bc2a05e2c1667"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.10",
+ "syn 3.0.12",
 ]
 
 [[package]]
@@ -162,7 +162,7 @@ dependencies = [
  "proc-macro-crate",
  "proc-macro2",
  "quote",
- "syn 3.0.10",
+ "syn 3.0.12",
 ]
 
 [[package]]
@@ -184,24 +184,41 @@ dependencies = [
 ]
 
 [[package]]
-name = "buffa-build"
-version = "0.9.2"
+name = "buffa"
+version = "0.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "eee6b6b4a8d23f1f98a043f188f4d9d2ef8bee43191f42e93ac577f3c3b0f334"
+checksum = "b51dccc1a176916a7ae01ba0269c4684ea6c70bc741225d5d83f59f4452ac55e"
 dependencies = [
- "buffa",
+ "bytes",
+ "foldhash",
+ "hashbrown 0.15.5",
+ "once_cell",
+ "rustversion",
+ "serde",
+ "serde_json",
+ "smoothutf8",
+ "thiserror",
+]
+
+[[package]]
+name = "buffa-build"
+version = "0.10.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0ee668e14405a2af57f1a747a18dfc8a448111f9d0cacb8307d5327754a80407"
+dependencies = [
+ "buffa 0.10.0",
  "buffa-codegen",
  "tempfile",
 ]
 
 [[package]]
 name = "buffa-codegen"
-version = "0.9.2"
+version = "0.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bb4bea10ef85ea3d06a20412c67cb612527feb25f33367eab850139441fb5dd9"
+checksum = "cbf49a0bde36636e01cd1e65991246f26d3a71c2f9d6bf0e362fa806357dd694"
 dependencies = [
- "buffa",
- "buffa-descriptor",
+ "buffa 0.10.0",
+ "buffa-descriptor 0.10.0",
  "prettyplease 0.2.37",
  "proc-macro2",
  "quote",
@@ -215,7 +232,19 @@ version = "0.9.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2b7dd79a6898e70dac8adae959c8ad2cae51ed96397935c91c996280cedcb55e"
 dependencies = [
- "buffa",
+ "buffa 0.9.2",
+ "rustversion",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "buffa-descriptor"
+version = "0.10.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7b4d81ab0de5ce04602e8e11e965a7ad8b1cfc7a59047ef2016b7fe4835931bc"
+dependencies = [
+ "buffa 0.10.0",
  "rustversion",
  "serde",
  "serde_json",
@@ -226,8 +255,8 @@ name = "buffa-protos"
 version = "0.1.0"
 source = "git+https://github.com/protoc-contrib/buffa-protos?rev=aa63d0ecee9aec07007a8a82a11df83f28f4ff6b#aa63d0ecee9aec07007a8a82a11df83f28f4ff6b"
 dependencies = [
- "buffa",
- "buffa-types",
+ "buffa 0.9.2",
+ "buffa-types 0.9.2",
  "serde",
 ]
 
@@ -237,7 +266,21 @@ version = "0.9.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b15b05c8418f1e200e406e5b19df97400dffa833e2450e4392c506896cbc97ac"
 dependencies = [
- "buffa",
+ "buffa 0.9.2",
+ "bytes",
+ "jiff",
+ "serde",
+ "serde_json",
+ "thiserror",
+]
+
+[[package]]
+name = "buffa-types"
+version = "0.10.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "423d5c9513566bb4354b63cc95a369fa6823bc961392921c4dcc8c78e3565553"
+dependencies = [
+ "buffa 0.10.0",
  "bytes",
  "jiff",
  "serde",
@@ -345,7 +388,34 @@ checksum = "457cfa540c62e1b0b05db676cc9a9129162ad94d3a3eec6f2d19706c53acae7d"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
- "buffa",
+ "buffa 0.9.2",
+ "bytes",
+ "futures",
+ "http",
+ "http-body",
+ "http-body-util",
+ "percent-encoding",
+ "pin-project",
+ "serde",
+ "serde_json",
+ "sync_wrapper",
+ "thiserror",
+ "tokio",
+ "tokio-util",
+ "tower",
+ "tracing",
+ "wasm-bindgen-futures",
+]
+
+[[package]]
+name = "connectrpc"
+version = "0.10.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "179d899e8b2aa52194add45e0b7e66d6e47dfd46f56233c37b1b5770876cbf1e"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "buffa 0.9.2",
  "bytes",
  "futures",
  "http",
@@ -517,7 +587,7 @@ checksum = "9fb9654ba8355388abeb8dcb4fc62f511300867002afc858860463bdd9fe0c44"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.10",
+ "syn 3.0.12",
 ]
 
 [[package]]
@@ -900,12 +970,12 @@ dependencies = [
 
 [[package]]
 name = "prettyplease"
-version = "0.3.0"
+version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2bfe0f4c752e450fc2faf62654f1c134747922825d5b04ca717b8874f41a40c0"
+checksum = "34578cb2432d558ff01ef44f21674a72cdce9992b1ee50048d0f27c8f7ffdf40"
 dependencies = [
  "proc-macro2",
- "syn 3.0.10",
+ "syn 3.0.12",
 ]
 
 [[package]]
@@ -919,9 +989,9 @@ dependencies = [
 
 [[package]]
 name = "proc-macro2"
-version = "1.0.107"
+version = "1.0.113"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9"
+checksum = "00f528c9ee4b908f08eb962dc889d0131b4f10de6eecd9e83c18fbaee1bef229"
 dependencies = [
  "unicode-ident",
 ]
@@ -931,26 +1001,27 @@ name = "protoc-gen-rust-aip"
 version = "0.14.0"
 dependencies = [
  "anyhow",
- "buffa",
+ "buffa 0.10.0",
  "buffa-build",
  "buffa-codegen",
- "prettyplease 0.3.0",
+ "prettyplease 0.3.2",
  "proc-macro2",
  "quote",
- "syn 3.0.10",
+ "syn 3.0.12",
 ]
 
 [[package]]
 name = "protovalidate-buffa"
-version = "0.9.0"
+version = "0.9.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "11d742d9e77d32100d93a878a90bcb7ebf2cb6732faadedba8e95e3bb4eee1d3"
+checksum = "fbc44cc623bd41b15f6f093054dc782cb5ddab6a69dbf28ea3c2ae5cda33f289"
 dependencies = [
  "base64 0.23.1",
- "buffa",
- "buffa-descriptor",
- "connectrpc",
+ "buffa 0.9.2",
+ "buffa-descriptor 0.9.2",
+ "connectrpc 0.9.1",
  "fluent-uri",
+ "hashbrown 0.15.5",
  "http",
  "ipnet",
  "percent-encoding",
@@ -970,7 +1041,7 @@ checksum = "fb9516fdde4599f76fe980b49f7b058e263d35d5ec530a607e87ca12306a572f"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.10",
+ "syn 3.0.12",
 ]
 
 [[package]]
@@ -979,9 +1050,9 @@ version = "0.7.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6167865151b2b50c4d5c6d9cacc30e213c1fd10c57abc7aacc050c706c5c4eea"
 dependencies = [
- "buffa",
- "buffa-descriptor",
- "buffa-types",
+ "buffa 0.9.2",
+ "buffa-descriptor 0.9.2",
+ "buffa-types 0.9.2",
 ]
 
 [[package]]
@@ -1042,7 +1113,7 @@ checksum = "92ecd8964f8453721699a1ed72037b0db49ce2f5a5138486ee89bed6f67cdf3a"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.10",
+ "syn 3.0.12",
 ]
 
 [[package]]
@@ -1126,7 +1197,7 @@ checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.10",
+ "syn 3.0.12",
 ]
 
 [[package]]
@@ -1194,9 +1265,9 @@ dependencies = [
 
 [[package]]
 name = "syn"
-version = "3.0.10"
+version = "3.0.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79"
+checksum = "b72eeaa69e2cd64084ba427a92c2838858189ee7942021345e2e5cedf20f3ae5"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1239,7 +1310,7 @@ checksum = "bc04cd3e1236dd4a98afca4569f2deb3f120e5422a4023be2cb683f8486292af"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.10",
+ "syn 3.0.12",
 ]
 
 [[package]]
@@ -1291,7 +1362,7 @@ checksum = "78773a2a397f451582ce068015985c33193cf6dea8b74d2a639fe457b2f07b0e"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.10",
+ "syn 3.0.12",
 ]
 
 [[package]]
@@ -1422,9 +1493,9 @@ checksum = "e6e4313cd5fcd3dad5cafa179702e2b244f760991f45397d14d4ebf38247da75"
 
 [[package]]
 name = "uuid"
-version = "1.29.3"
+version = "1.30.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3c14b15dffa2f4bd712103e857140aa04a4f2ff6e955c77d7eb8e53ee02a3b64"
+checksum = "22fba122fa19a06b197404c06a270ca3f71336b6be37e3caacbb1f8060bd844b"
 dependencies = [
  "getrandom",
  "js-sys",

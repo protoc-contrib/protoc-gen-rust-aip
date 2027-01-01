@@ -13,9 +13,9 @@ all = { level = "deny", priority = -1 }
 pedantic = { level = "deny", priority = -1 }
 
 [dependencies]
-buffa = "0.9.2"
+buffa = "0.10.0"
 # google.protobuf.Timestamp, used by the field-behavior fixture.
-buffa-types = "0.9.2"
+buffa-types = "0.10.0"
 # Renamed to `aip`, because that is what the generated code says -- the crate
 # is published as `aip-rs` only because `aip` was taken.
 #
@@ -40,14 +40,14 @@ protovalidate-buffa = "0.9.0"
 
 [dev-dependencies]
 # The error `aip::connect::validate` refuses a request with.
-connectrpc = { version = "0.9", default-features = false }
+connectrpc = { version = "0.10", default-features = false }
 
 [build-dependencies]
 # The plugin as a library rather than as a `protoc` plugin binary: a build
 # script cannot depend on a binary from the same build, and going through the
 # library exercises the same two passes the binary does.
 protoc-gen-rust-aip = { path = "../.." }
-buffa = "0.9.2"
-buffa-build = "0.9.2"
-buffa-codegen = "0.9.2"
+buffa = "0.10.0"
+buffa-build = "0.10.0"
+buffa-codegen = "0.10.0"
 anyhow = "1"
